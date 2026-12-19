@@ -28,7 +28,6 @@
       flex-direction: column;
     }
 
-    /* Top Glass Navbar */
     nav {
       background: rgba(6, 9, 19, 0.85);
       backdrop-filter: blur(14px);
@@ -64,10 +63,8 @@
     }
     .nav-cta:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
-    /* Main Wrapper */
     .wrapper { max-width: 1180px; width: 100%; margin: 0 auto; padding: 38px 20px; flex: 1; }
 
-    /* Hero */
     .hero { text-align: center; margin-bottom: 34px; }
     .live-pill {
       display: inline-flex; align-items: center; gap: 8px;
@@ -81,7 +78,6 @@
     .hero h1 span { background: linear-gradient(90deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .hero p { color: var(--muted); font-size: 16px; max-width: 680px; margin: 0 auto; line-height: 1.6; }
 
-    /* Navigation Pills */
     .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--surface); color: var(--muted); border: 1px solid var(--border);
@@ -94,7 +90,6 @@
       color: #060913; border-color: transparent; box-shadow: 0 6px 20px var(--primary-glow);
     }
 
-    /* Main Glass Card */
     .glass-card {
       background: rgba(15, 22, 38, 0.92);
       border: 1px solid var(--border);
@@ -106,7 +101,6 @@
     .glass-card.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Desktop Search Grid with Swap Button */
     .flight-grid {
       display: grid;
       grid-template-columns: 1.2fr auto 1.2fr 1fr 1fr;
@@ -139,7 +133,6 @@
     }
     .swap-btn:hover { background: var(--accent); color: #060913; }
 
-    /* Engine Action Buttons */
     .engine-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
     @media (max-width: 850px) { .engine-row { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 500px) { .engine-row { grid-template-columns: 1fr; } }
@@ -154,7 +147,6 @@
     .act-indigo { background: #4f46e5; color: #fff; }
     .act-dark { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 
-    /* Live Flash Deals Section */
     .section-head { display: flex; justify-content: space-between; align-items: center; margin: 38px 0 18px; flex-wrap: wrap; gap: 10px; }
     .section-head h2 { font-size: 20px; font-weight: 800; }
     .deals-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -171,14 +163,12 @@
     .deal-price { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 6px; }
     .deal-meta { font-size: 12px; color: var(--muted); }
 
-    /* Baggage & Budget Visuals */
     .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
     @media (max-width: 720px) { .info-grid { grid-template-columns: 1fr; } }
     .metric { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
     .metric span { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
     .metric strong { display: block; font-size: 19px; color: var(--primary); margin-top: 6px; }
 
-    /* Visual Budget Bar */
     .bar-wrap { height: 14px; background: var(--bg); border-radius: 10px; overflow: hidden; display: flex; margin: 16px 0 10px; border: 1px solid var(--border); }
     .bar-fl { background: var(--accent); transition: 0.3s; }
     .bar-ho { background: var(--primary); transition: 0.3s; }
@@ -186,7 +176,6 @@
     .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
     .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
 
-    /* Checklist */
     .check-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
     @media (max-width: 720px) { .check-grid { grid-template-columns: 1fr; } }
     .chk-item {
@@ -195,7 +184,6 @@
     }
     .chk-item input { accent-color: var(--primary); width: 17px; height: 17px; cursor: pointer; }
 
-    /* Bottom Telegram CTA */
     .cta-box {
       margin-top: 40px; background: linear-gradient(135deg, #064e3b 0%, #0f172a 60%, #1e1b4b 100%);
       border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 20px; padding: 28px 32px;
@@ -207,7 +195,7 @@
 <body>
 
   <nav>
-    <a href="#" class="brand">
+    <a href="javascript:void(0)" class="brand">
       <div class="brand-logo">K</div>
       <div>
         <span class="brand-name">Kepler <span style="color:var(--primary)">Search</span></span>
@@ -220,7 +208,7 @@
         <option value="USD">$ USD</option>
         <option value="GBP">£ GBP</option>
       </select>
-      <a id="nav-tg" href="#" target="_blank" class="nav-cta">🤖 Free Deal Alerts</a>
+      <a id="nav-tg" href="#" target="_blank" rel="noopener" class="nav-cta">🤖 Free Deal Alerts</a>
     </div>
   </nav>
 
@@ -232,20 +220,19 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('flights', this)">✈️ Flight Meta-Search</button>
-      <button class="tab-btn" onclick="switchTab('hostels', this)">🏨 Hostel Finder</button>
-      <button class="tab-btn" onclick="switchTab('baggage', this)">🎒 Airline Bag Checker</button>
-      <button class="tab-btn" onclick="switchTab('budget', this)">📊 Trip Planner & Budget</button>
+      <button type="button" class="tab-btn active" onclick="switchTab('flights', this)">✈️ Flight Meta-Search</button>
+      <button type="button" class="tab-btn" onclick="switchTab('hostels', this)">🏨 Hostel Finder</button>
+      <button type="button" class="tab-btn" onclick="switchTab('baggage', this)">🎒 Airline Bag Checker</button>
+      <button type="button" class="tab-btn" onclick="switchTab('budget', this)">📊 Trip Planner & Budget</button>
     </div>
 
-    <!-- 1. FLIGHTS PANEL -->
     <div id="tab-flights" class="glass-card active">
       <div class="flight-grid">
         <div class="field">
           <label>Origin (From)</label>
           <input type="text" id="fl-from" value="London" placeholder="City or Airport" />
         </div>
-        <button class="swap-btn" title="Swap Cities" onclick="swapCities()">⇄</button>
+        <button type="button" class="swap-btn" title="Swap Cities" onclick="swapCities()">⇄</button>
         <div class="field">
           <label>Destination (To)</label>
           <input type="text" id="fl-to" value="Barcelona" placeholder="City or Country" />
@@ -264,14 +251,13 @@
       </div>
 
       <div class="engine-row">
-        <button class="btn-action act-primary" onclick="runFlightSearch('google')">✈️ Google Flights (Direct)</button>
-        <button class="btn-action act-blue" onclick="runFlightSearch('skyscanner')">🌍 Skyscanner Compare</button>
-        <button class="btn-action act-indigo" onclick="runFlightSearch('kiwi')">⚡ Kiwi Nomad Hacks</button>
-        <button class="btn-action act-dark" onclick="runFlightSearch('student')">🎓 StudentUniverse</button>
+        <button type="button" class="btn-action act-primary" onclick="runFlightSearch('google')">✈️ Google Flights (Direct)</button>
+        <button type="button" class="btn-action act-blue" onclick="runFlightSearch('skyscanner')">🌍 Skyscanner Compare</button>
+        <button type="button" class="btn-action act-indigo" onclick="runFlightSearch('kiwi')">⚡ Kiwi Nomad Hacks</button>
+        <button type="button" class="btn-action act-dark" onclick="runFlightSearch('student')">🎓 StudentUniverse</button>
       </div>
     </div>
 
-    <!-- 2. HOSTELS PANEL -->
     <div id="tab-hostels" class="glass-card">
       <div class="std-grid">
         <div class="field">
@@ -301,13 +287,12 @@
       </div>
 
       <div class="engine-row" style="grid-template-columns: repeat(3, 1fr);">
-        <button class="btn-action act-primary" onclick="runHostelSearch('google')">🏨 Google Travel Hotels</button>
-        <button class="btn-action act-blue" onclick="runHostelSearch('hostelworld')">🎒 Hostelworld Direct</button>
-        <button class="btn-action act-dark" onclick="runHostelSearch('hostels')">🛏️ Compare All Student Stays</button>
+        <button type="button" class="btn-action act-primary" onclick="runHostelSearch('google')">🏨 Google Travel Hotels</button>
+        <button type="button" class="btn-action act-blue" onclick="runHostelSearch('hostelworld')">🎒 Hostelworld Direct</button>
+        <button type="button" class="btn-action act-dark" onclick="runHostelSearch('hostels')">🛏️ Compare All Student Stays</button>
       </div>
     </div>
 
-    <!-- 3. BAGGAGE CHECKER PANEL -->
     <div id="tab-baggage" class="glass-card">
       <div class="std-grid" style="grid-template-columns: 1fr 1.5fr;">
         <div class="field">
@@ -344,7 +329,6 @@
       </div>
     </div>
 
-    <!-- 4. TRIP PLANNER & BUDGET PANEL -->
     <div id="tab-budget" class="glass-card">
       <div class="std-grid">
         <div class="field">
@@ -399,7 +383,6 @@
       </div>
     </div>
 
-    <!-- LIVE TRENDING DEALS (1-CLICK AUTO-FILL) -->
     <div class="section-head">
       <h2>🔥 Trending AI Student Deals <span style="font-size:13px; color:var(--muted); font-weight:500;">(Click any deal to load in search)</span></h2>
     </div>
@@ -430,13 +413,12 @@
       </div>
     </div>
 
-    <!-- TELEGRAM CTA BANNER -->
     <div class="cta-box">
       <div>
         <h2 style="font-size:22px; font-weight:800; margin-bottom:6px;">🚨 Get Mistake Fares Before Airlines Fix Them!</h2>
         <p style="color:#cbd5e1; font-size:14px;">Join thousands of smart students getting 3x daily AI flight & hostel alerts completely free on Telegram.</p>
       </div>
-      <a id="footer-tg" href="#" target="_blank" class="nav-cta" style="padding:14px 26px; font-size:15px;">Join @keplerdealsglobal Free ➔</a>
+      <a id="footer-tg" href="#" target="_blank" rel="noopener" class="nav-cta" style="padding:14px 26px; font-size:15px;">Join @keplerdealsglobal Free ➔</a>
     </div>
   </div>
 
@@ -445,7 +427,8 @@
   </footer>
 
   <script>
-    const tgChannel = "https://" + "t.me/keplerdealsglobal";
+    const proto = "https:" + "//";
+    const tgChannel = proto + "t.me" + "/keplerdealsglobal";
     document.getElementById("nav-tg").href = tgChannel;
     document.getElementById("footer-tg").href = tgChannel;
 
@@ -492,13 +475,20 @@
       const date = document.getElementById("fl-date").value.trim();
       const type = document.getElementById("fl-type").value;
       const q = encodeURIComponent(`Flights from ${from} to ${to} ${date} ${type}`);
+      const fSlug = encodeURIComponent(from.toLowerCase().replace(/\s+/g, "-"));
+      const tSlug = encodeURIComponent(to.toLowerCase().replace(/\s+/g, "-"));
 
       let url = "";
-      if (engine === "google") url = "https://" + "google.com" + q;
-      if (engine === "skyscanner") url = "https://" + "www.skyscanner.net/transport/flights/" + encodeURIComponent(from.toLowerCase()) + "/" + encodeURIComponent(to.toLowerCase());
-      if (engine === "kiwi") url = "https://" + "kiwi.com" + encodeURIComponent(from.toLowerCase()) + "/" + encodeURIComponent(to.toLowerCase());
-      if (engine === "student") url = "https://" + "studentuniverse.com" + encodeURIComponent(from) + "/" + encodeURIComponent(to);
-      window.open(url, "_blank");
+      if (engine === "google") {
+        url = proto + "www.google." + "com/travel/flights?q=" + q;
+      } else if (engine === "skyscanner") {
+        url = proto + "www.skyscanner." + "net/transport/flights/" + fSlug + "/" + tSlug + "/";
+      } else if (engine === "kiwi") {
+        url = proto + "www.kiwi." + "com/en/search/results/" + fSlug + "/" + tSlug + "/";
+      } else if (engine === "student") {
+        url = proto + "www.studentuniverse." + "com/flights/1/" + encodeURIComponent(from) + "/" + encodeURIComponent(to);
+      }
+      window.open(url, "_blank", "noopener");
     }
 
     function runHostelSearch(engine) {
@@ -509,10 +499,14 @@
       const q = encodeURIComponent(`Student hostels in ${city} ${date} ${budget} ${perk}`);
 
       let url = "";
-      if (engine === "google") url = "https://" + "google.com" + q;
-      if (engine === "hostelworld") url = "https://" + "hostelworld.com" + encodeURIComponent(city);
-      if (engine === "hostels") url = "https://" + "google.com" + q;
-      window.open(url, "_blank");
+      if (engine === "google") {
+        url = proto + "www.google." + "com/travel/hotels?q=" + q;
+      } else if (engine === "hostelworld") {
+        url = proto + "www.hostelworld." + "com/s?q=" + encodeURIComponent(city);
+      } else {
+        url = proto + "www.google." + "com/search?q=" + q;
+      }
+      window.open(url, "_blank", "noopener");
     }
 
     const BAGS = {
@@ -554,42 +548,6 @@
 
     updateBaggage();
     calcBudget();
-      function runFlightSearch(engine) {
-      const from = document.getElementById("fl-from").value.trim() || "London";
-      const to = document.getElementById("fl-to").value.trim() || "Barcelona";
-      const date = document.getElementById("fl-date").value.trim();
-      const type = document.getElementById("fl-type").value;
-      const q = encodeURIComponent(`Flights from ${from} to ${to} ${date} ${type}`);
-
-      let url = "";
-      if (engine === "google") {
-        url = "https://www." + "google.com" + q;
-      } else if (engine === "skyscanner") {
-        url = "https://www." + "skyscanner.net/transport/flights/" + encodeURIComponent(from.toLowerCase()) + "/" + encodeURIComponent(to.toLowerCase());
-      } else if (engine === "kiwi") {
-        url = "https://www." + "kiwi.com" + encodeURIComponent(from.toLowerCase()) + "/" + encodeURIComponent(to.toLowerCase());
-      } else if (engine === "student") {
-        url = "https://www." + "studentuniverse.com" + encodeURIComponent(from) + "/" + encodeURIComponent(to);
-      }
-      window.open(url, "_blank");
-    }
-
-    function runHostelSearch(engine) {
-      const city = document.getElementById("ho-city").value.trim() || "Rome";
-      const date = document.getElementById("ho-date").value.trim();
-      const budget = document.getElementById("ho-budget").value;
-      const perk = document.getElementById("ho-perk").value;
-      const q = encodeURIComponent(`Student hostels in ${city} ${date} ${budget} ${perk}`);
-
-      let url = "";
-      if (engine === "google") {
-        url = "https://www." + "google.com" + q;
-      } else if (engine === "hostelworld") {
-        url = "https://www." + "hostelworld.com" + encodeURIComponent(city.toLowerCase());
-      } else {
-        url = "https://www." + "google.com" + q;
-      }
-      window.open(url, "_blank");
-    }
+  </script>
 </body>
 </html>
