@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kepler Search — Student Flights, Hostels & Baggage Checker</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-hover: #1f2937;
+      --border: #1e293b;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Navbar */
+    nav {
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #090d16; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .nav-cta { background: var(--primary); color: #090d16; padding: 9px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; transition: 0.2s; }
+    .nav-cta:hover { background: var(--primary-hover); }
+
+    /* Hero & Desktop Container */
+    .container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 36px 20px; flex: 1; }
+    .hero { text-align: center; margin-bottom: 32px; }
+    .pill { display: inline-block; background: rgba(16, 185, 129, 0.12); color: var(--primary); border: 1px solid rgba(16, 185, 129, 0.3); padding: 5px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 650px; margin: 0 auto; }
+
+    /* Tabs */
+    .tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 11px 22px; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .tab-btn.active { background: var(--primary); color: #090d16; border-color: var(--primary); }
+
+    /* Search Box Card */
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); display: none; }
+    .panel.active { display: block; }
+
+    /* Desktop Grid Form */
+    .grid-form { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: end; }
+    @media (max-width: 850px) { .grid-form { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .grid-form { grid-template-columns: 1fr; } nav { padding: 14px 16px; } }
+
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 13px 14px; border-radius: 10px; font-size: 15px; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .search-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    @media (max-width: 700px) { .search-actions { grid-template-columns: 1fr; } }
+
+    .btn-engine {
+      padding: 14px 18px; border-radius: 10px; border: none; font-weight: 700; font-size: 15px;
+      cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-google { background: var(--primary); color: #090d16; }
+    .btn-google:hover { background: var(--primary-hover); }
+    .btn-sky { background: #0284c7; color: #fff; }
+    .btn-sky:hover { background: #0369a1; }
+    .btn-student { background: #1e293b; color: var(--accent); border: 1px solid var(--accent); }
+    .btn-student:hover { background: #334155; }
+
+    /* Baggage & Budget Result Box */
+    .result-card { margin-top: 22px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+    @media (max-width: 700px) { .result-grid { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--card); padding: 16px; border-radius: 10px; border: 1px solid var(--border); }
+    .stat-box h4 { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .stat-box p { font-size: 18px; font-weight: 700; color: var(--primary); }
+
+    /* Promo Banner */
+    .tg-banner {
+      margin-top: 32px; background: linear-gradient(135deg, #064e3b, #0f172a);
+      border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 16px; padding: 24px 28px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    footer { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">
+      <div class="logo-icon">K</div>
+      <span>Kepler <span style="color:var(--primary)">Search</span></span>
+    </a>
+    <a id="nav-tg-link" href="#" target="_blank" class="nav-cta">🤖 Join Free Telegram Bot</a>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <div class="pill">⚡ 100% Free Student Travel Engine • ZERO Hidden Fees</div>
+      <h1>Find Insanely Cheap <span>Student Flights & Hostels</span></h1>
+      <p>Compare real fares across top booking engines without hidden markups, check strict budget airline baggage sizes, and plan your trip in seconds.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('flights', this)">✈️ Student Flights</button>
+      <button class="tab-btn" onclick="switchTab('hostels', this)">🏨 Budget Hostels</button>
+      <button class="tab-btn" onclick="switchTab('baggage', this)">🎒 Free Baggage Checker</button>
+      <button class="tab-btn" onclick="switchTab('budget', this)">💰 Trip Budget Calculator</button>
+    </div>
+
+    <!-- TAB 1: FLIGHTS -->
+    <div id="tab-flights" class="panel active">
+      <div class="grid-form">
+        <div class="field">
+          <label>From (Origin City / Airport)</label>
+          <input type="text" id="fl-from" placeholder="e.g. London or NYC" value="London" />
+        </div>
+        <div class="field">
+          <label>To (Destination City)</label>
+          <input type="text" id="fl-to" placeholder="e.g. Barcelona or Tokyo" value="Barcelona" />
+        </div>
+        <div class="field">
+          <label>Departure Month / Date</label>
+          <input type="text" id="fl-date" placeholder="e.g. May 2027" value="Spring 2027" />
+        </div>
+        <div class="field">
+          <label>Trip Type</label>
+          <select id="fl-type">
+            <option value="Roundtrip">Roundtrip (Best Value)</option>
+            <option value="One way">One-Way</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-actions">
+        <button class="btn-engine btn-google" onclick="searchFlights('google')">🔍 Search Google Flights (Zero Fees)</button>
+        <button class="btn-engine btn-sky" onclick="searchFlights('skyscanner')">🌍 Compare on Skyscanner</button>
+        <button class="btn-engine btn-student" onclick="searchFlights('student')">🎓 StudentUniverse Discounts</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: HOSTELS -->
+    <div id="tab-hostels" class="panel">
+      <div class="grid-form">
+        <div class="field">
+          <label>Destination City</label>
+          <input type="text" id="ho-city" placeholder="e.g. Rome, Dublin, Berlin" value="Rome" />
+        </div>
+        <div class="field">
+          <label>Travel Month</label>
+          <input type="text" id="ho-date" placeholder="e.g. June 2027" value="June 2027" />
+        </div>
+        <div class="field">
+          <label>Max Nightly Budget</label>
+          <select id="ho-budget">
+            <option value="under €25">Under €25 / night (Dorm)</option>
+            <option value="under €40">Under €40 / night (Top Rated)</option>
+            <option value="private room">Budget Private Room</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Must-Have Perk</label>
+          <select id="ho-perk">
+            <option value="free breakfast">Free Breakfast Included</option>
+            <option value="city center">City Center Location</option>
+            <option value="free cancellation">Free Cancellation</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-actions">
+        <button class="btn-engine btn-google" onclick="searchHostels('google')">🏨 Search Google Hotels & Hostels</button>
+        <button class="btn-engine btn-sky" onclick="searchHostels('hostelworld')">🎒 Check Hostelworld Deals</button>
+        <button class="btn-engine btn-student" onclick="searchHostels('booking')">🛏️ Compare Hostel Deals</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: BAGGAGE CHECKER -->
+    <div id="tab-baggage" class="panel">
+      <div class="grid-form" style="grid-template-columns: 1fr 1fr;">
+        <div class="field">
+          <label>Select Budget Airline (Avoid $60 Gate Fees!)</label>
+          <select id="airline-select" onchange="updateBaggage()">
+            <option value="ryanair">Ryanair (Europe)</option>
+            <option value="wizzair">Wizz Air (Europe & UK)</option>
+            <option value="easyjet">easyJet (UK & Europe)</option>
+            <option value="spirit">Spirit Airlines (USA)</option>
+            <option value="frontier">Frontier Airlines (USA)</option>
+            <option value="airasia">AirAsia (Asia)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Pro Gate-Fee Avoidance Tip</label>
+          <input type="text" id="bag-tip" readonly value="Must fit under the seat in front of you!" />
+        </div>
+      </div>
+
+      <div class="result-card">
+        <h3 id="bag-title" style="color:var(--accent);">Ryanair Free Personal Item Allowance</h3>
+        <div class="result-grid">
+          <div class="stat-box">
+            <h4>Max Free Bag Dimensions</h4>
+            <p id="bag-size">40 x 20 x 25 cm</p>
+          </div>
+          <div class="stat-box">
+            <h4>Max Free Weight</h4>
+            <p id="bag-weight">No strict limit (must fit sizer)</p>
+          </div>
+          <div class="stat-box">
+            <h4>Gate Penalty If Oversized</h4>
+            <p id="bag-fee" style="color:#f87171;">€46 – €70 at boarding gate</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BUDGET CALCULATOR -->
+    <div id="tab-budget" class="panel">
+      <div class="grid-form">
+        <div class="field">
+          <label>Number of Days</label>
+          <input type="number" id="calc-days" value="5" min="1" oninput="calcBudget()" />
+        </div>
+        <div class="field">
+          <label>Flight Cost ($ / €)</label>
+          <input type="number" id="calc-flight" value="65" min="0" oninput="calcBudget()" />
+        </div>
+        <div class="field">
+          <label>Hostel Per Night ($ / €)</label>
+          <input type="number" id="calc-hostel" value="22" min="0" oninput="calcBudget()" />
+        </div>
+        <div class="field">
+          <label>Daily Food & Transit ($ / €)</label>
+          <input type="number" id="calc-daily" value="25" min="0" oninput="calcBudget()" />
+        </div>
+      </div>
+      <div class="result-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h3 style="color:var(--muted);font-size:14px;">Estimated Total Student Trip Cost</h3>
+          <p id="calc-total" style="font-size:32px;font-weight:800;color:var(--primary);margin-top:4px;">€300</p>
+        </div>
+        <div style="color:var(--muted);font-size:14px;" id="calc-breakdown">
+          Flight: 65 + Hostel: 110 (5 nights) + Food/Transit: 125
+        </div>
+      </div>
+    </div>
+
+    <!-- TELEGRAM CTA BANNER -->
+    <div class="tg-banner">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:6px;">🚨 Never Miss a Mistake Fare or €19 Student Flight!</h2>
+        <p style="color:#cbd5e1;font-size:14px;">Our free 24/7 AI bot scans hidden student routes & sends instant alerts straight to Telegram.</p>
+      </div>
+      <a id="banner-tg-link" href="#" target="_blank" class="nav-cta" style="padding:13px 24px;font-size:15px;">Join @keplerdealsglobal Free ➔</a>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Kepler Student Travel Deals • Built for Global Students • Zero Hidden Fees
+  </footer>
+
+  <script>
+    const tgUrl = "https://" + "t.me/keplerdealsglobal";
+    document.getElementById("nav-tg-link").href = tgUrl;
+    document.getElementById("banner-tg-link").href = tgUrl;
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function searchFlights(engine) {
+      const from = document.getElementById("fl-from").value.trim() || "London";
+      const to = document.getElementById("fl-to").value.trim() || "Barcelona";
+      const date = document.getElementById("fl-date").value.trim();
+      const type = document.getElementById("fl-type").value;
+      const q = encodeURIComponent(`Flights from ${from} to ${to} ${date} ${type}`);
+
+      let target = "";
+      if (engine === "google") target = "https://" + "google.com" + q;
+      if (engine === "skyscanner") target = "https://" + "google.com" + encodeURIComponent(`site:skyscanner.net flights ${from} to ${to}`);
+      if (engine === "student") target = "https://" + "google.com" + encodeURIComponent(`site:studentuniverse.com flights ${from} to ${to}`);
+      window.open(target, "_blank");
+    }
+
+    function searchHostels(engine) {
+      const city = document.getElementById("ho-city").value.trim() || "Rome";
+      const date = document.getElementById("ho-date").value.trim();
+      const budget = document.getElementById("ho-budget").value;
+      const perk = document.getElementById("ho-perk").value;
+      const q = encodeURIComponent(`Best student hostels in ${city} ${date} ${budget} ${perk}`);
+
+      let target = "";
+      if (engine === "google") target = "https://" + "google.com" + q;
+      if (engine === "hostelworld") target = "https://" + "google.com" + encodeURIComponent(`site:hostelworld.com ${city} hostel ${budget}`);
+      if (engine === "booking") target = "https://" + "google.com" + encodeURIComponent(`cheap student hostels in ${city} ${budget} ${perk}`);
+      window.open(target, "_blank");
+    }
+
+    const BAGGAGE_DATA = {
+      ryanair: { title: "Ryanair Free Personal Item Allowance", size: "40 x 20 x 25 cm", weight: "No strict limit (must fit sizer)", fee: "€46 – €70 at boarding gate", tip: "Use a soft 20L backpack—never bring a hard-shell mini suitcase without Priority!" },
+      wizzair: { title: "Wizz Air Free Carry-On Bag", size: "40 x 30 x 20 cm", weight: "Max 10 kg (Under seat)", fee: "€30 – €60 at gate", tip: "Slightly more generous than Ryanair—pack heavy items in jacket pockets if needed." },
+      easyjet: { title: "easyJet Free Under-Seat Bag", size: "45 x 36 x 20 cm", weight: "Max 15 kg (Must lift yourself)", fee: "£48 at boarding gate", tip: "Generous 45cm height fits most standard school/laptop backpacks easily." },
+      spirit: { title: "Spirit Airlines Free Personal Item", size: "18 x 14 x 8 inches (45 x 35 x 20 cm)", weight: "Must fit under seat", fee: "$79 – $99 at gate", tip: "Spirit gate agents check almost every bag—measure straps before boarding!" },
+      frontier: { title: "Frontier Airlines Free Personal Item", size: "14 x 18 x 8 inches (35 x 45 x 20 cm)", weight: "Must fit inside metal sizer", fee: "$99 at boarding gate", tip: "Never let backpack straps stick out of the metal sizer box." },
+      airasia: { title: "AirAsia Free Cabin Baggage", size: "56 x 36 x 23 cm + 1 small bag", weight: "7 kg combined limit", fee: "$30 – $50 at gate", tip: "AirAsia strictly weighs carry-on bags—keep electronics in your coat/pockets." }
+    };
+
+    function updateBaggage() {
+      const key = document.getElementById("airline-select").value;
+      const d = BAGGAGE_DATA[key];
+      document.getElementById("bag-title").textContent = d.title;
+      document.getElementById("bag-size").textContent = d.size;
+      document.getElementById("bag-weight").textContent = d.weight;
+      document.getElementById("bag-fee").textContent = d.fee;
+      document.getElementById("bag-tip").value = d.tip;
+    }
+
+    function calcBudget() {
+      const days = parseFloat(document.getElementById("calc-days").value) || 0;
+      const flight = parseFloat(document.getElementById("calc-flight").value) || 0;
+      const hostel = parseFloat(document.getElementById("calc-hostel").value) || 0;
+      const daily = parseFloat(document.getElementById("calc-daily").value) || 0;
+
+      const hostelTotal = days * hostel;
+      const dailyTotal = days * daily;
+      const total = flight + hostelTotal + dailyTotal;
+
+      document.getElementById("calc-total").textContent = "€" + total.toFixed(0);
+      document.getElementById("calc-breakdown").textContent = `Flight: ${flight} + Hostel: ${hostelTotal} (${days} nights) + Food/Transit: ${dailyTotal}`;
+    }
+  </script>
+</body>
+</html>
