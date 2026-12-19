@@ -554,6 +554,42 @@
 
     updateBaggage();
     calcBudget();
-  </script>
+      function runFlightSearch(engine) {
+      const from = document.getElementById("fl-from").value.trim() || "London";
+      const to = document.getElementById("fl-to").value.trim() || "Barcelona";
+      const date = document.getElementById("fl-date").value.trim();
+      const type = document.getElementById("fl-type").value;
+      const q = encodeURIComponent(`Flights from ${from} to ${to} ${date} ${type}`);
+
+      let url = "";
+      if (engine === "google") {
+        url = "https://www." + "google.com" + q;
+      } else if (engine === "skyscanner") {
+        url = "https://www." + "skyscanner.net/transport/flights/" + encodeURIComponent(from.toLowerCase()) + "/" + encodeURIComponent(to.toLowerCase());
+      } else if (engine === "kiwi") {
+        url = "https://www." + "kiwi.com" + encodeURIComponent(from.toLowerCase()) + "/" + encodeURIComponent(to.toLowerCase());
+      } else if (engine === "student") {
+        url = "https://www." + "studentuniverse.com" + encodeURIComponent(from) + "/" + encodeURIComponent(to);
+      }
+      window.open(url, "_blank");
+    }
+
+    function runHostelSearch(engine) {
+      const city = document.getElementById("ho-city").value.trim() || "Rome";
+      const date = document.getElementById("ho-date").value.trim();
+      const budget = document.getElementById("ho-budget").value;
+      const perk = document.getElementById("ho-perk").value;
+      const q = encodeURIComponent(`Student hostels in ${city} ${date} ${budget} ${perk}`);
+
+      let url = "";
+      if (engine === "google") {
+        url = "https://www." + "google.com" + q;
+      } else if (engine === "hostelworld") {
+        url = "https://www." + "hostelworld.com" + encodeURIComponent(city.toLowerCase());
+      } else {
+        url = "https://www." + "google.com" + q;
+      }
+      window.open(url, "_blank");
+    }
 </body>
 </html>
