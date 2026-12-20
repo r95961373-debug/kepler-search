@@ -3,9 +3,20 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Kepler Search: student flights, hostels and trip planner</title>
-<meta name="claude:search" content="Kepler Search is a student travel page. Search flights and hostels on Google, Skyscanner, Kayak and Hostelworld at once, browse budget city ideas with a slider, plan a trip budget in 50+ currencies, check airline bag sizes and tick off a packing list. Light blue and cream design like a flight search site." />
-<meta name="description" content="Search flights and hostels on Google, Skyscanner, Kayak and Hostelworld in one go, then plan your student trip budget and packing." />
+<title>Kepler Search: Cheap Student Flights and Hostels Trip Planner</title>
+<meta name="claude:search" content="Kepler Search is a student travel page. Search flights and hostels on Google, Skyscanner, Kayak and Hostelworld at once, browse budget city ideas with a slider, plan a trip budget in 50+ currencies, check airline bag sizes, tick off a packing list, count Schengen 90/180 days and see flash deals. Light blue and cream design like a flight search site." />
+<meta name="description" content="Compare cheap student flights and hostels on Google Flights, Skyscanner, Kayak and Hostelworld. Free trip budget planner, Schengen 90/180 day checker, airline bag sizes and packing list." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#05203c" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kepler Search" />
+<meta property="og:title" content="Kepler Search: Cheap Student Flights and Hostels Trip Planner" />
+<meta property="og:description" content="Compare cheap student flights and hostels on Google Flights, Skyscanner, Kayak and Hostelworld. Free trip budget planner, Schengen 90/180 day checker, airline bag sizes and packing list." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Kepler Search: Cheap Student Flights and Hostels Trip Planner" />
+<meta name="twitter:description" content="Compare cheap student flights and hostels on Google Flights, Skyscanner, Kayak and Hostelworld. Free trip budget planner, Schengen 90/180 day checker, airline bag sizes and packing list." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✈️%3C/text%3E%3C/svg%3E" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Kepler Search","applicationCategory":"TravelApplication","operatingSystem":"Any","description":"Compare cheap student flights and hostels on Google Flights, Skyscanner, Kayak and Hostelworld. Free trip budget planner, Schengen 90/180 day checker, airline bag sizes and packing list.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do you sell tickets?","acceptedAnswer":{"@type":"Answer","text":"No. We build the search and open it on other sites. You book and pay there."}},{"@type":"Question","name":"Do I need a visa?","acceptedAnswer":{"@type":"Answer","text":"It depends on your passport and where you're going. Check the official embassy or government site before booking, and make sure your passport is valid long enough."}},{"@type":"Question","name":"How accurate is the budget?","acceptedAnswer":{"@type":"Answer","text":"It adds up what you type in. City costs are rough averages, so swap in real prices from your search."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" />
@@ -141,6 +152,20 @@ details p{margin-top:8px;color:var(--mute);max-width:680px}
 .join .note-hand{color:var(--navy);position:absolute;top:-16px;right:30px;background:#fff;padding:4px 14px;border-radius:10px;transform:rotate(3deg);font-size:20px}
 footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
 
+.dealgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.dl{font:inherit;color:inherit;background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;box-shadow:4px 4px 0 var(--sun);transition:transform .12s,box-shadow .12s}
+.dl:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sun)}
+.dl .rt{font-weight:700;font-size:13px;color:var(--mute)}
+.dl b{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;line-height:1.2}
+.dl .pr{font-family:'Bricolage Grotesque',sans-serif;font-size:36px;font-weight:800;color:var(--ok);line-height:1.1}
+.dl .go2{font-weight:700;color:var(--blue);font-size:14px}
+.tgl{background:var(--navy);color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;text-decoration:none}
+.strow{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.xb{border:2px solid var(--line);background:#fff;border-radius:12px;height:44px;width:44px;cursor:pointer;font-weight:700}
+.sgok{color:#2fd39b}.sgbad{color:#ff9a90}
+.ck{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:var(--navy);color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px}
+.ck[hidden]{display:none}
+.ck button{border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
 @media(max-width:940px){.pill{grid-template-columns:1fr 1fr}.seg{border-bottom:1px solid var(--line)}.go{grid-column:1/-1;margin:8px}.duo{grid-template-columns:1fr}.habits{columns:1}.fields{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.pill{grid-template-columns:1fr}.seg{border-right:0}.sel{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile{transition:none}}
@@ -194,6 +219,15 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
     <p class="s">Each link opens in a new tab with your trip filled in. Check the final price and bag fees before you pay.</p>
     <div class="prov" id="prov"></div>
   </div>
+
+  <section id="deals">
+    <div class="sh">
+      <div><h2>Latest flash deals from our Telegram channel</h2><p class="sub">Fares our channel has shared. They sell out fast, so tap one to check the price right now.</p></div>
+      <a class="tgl" href="https://t.me/keplerdealsglobal" target="_blank" rel="noopener">See all deals on Telegram</a>
+    </div>
+    <div class="dealgrid" id="dealGrid"></div>
+    <p class="msg">Fares change quickly and may no longer be available. Always check the final price before you book.</p>
+  </section>
 
   <section id="ideas">
     <div class="sh">
@@ -259,6 +293,21 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
     </div>
   </section>
 
+  <section id="schengen">
+    <div class="sh"><div><h2>Schengen 90/180 day checker</h2><p class="sub">Going to Europe on a short stay? Add your recent trips, pick your entry date and see how many days you can stay. Entry and exit days both count.</p></div></div>
+    <div class="panel">
+      <h3>Your past stays in the last 180 days</h3>
+      <div id="stays" style="margin-top:10px"></div>
+      <button class="btn2" onclick="addStay()">Add a past stay</button>
+      <div class="fields" style="grid-template-columns:1fr 1fr;margin-top:16px">
+        <div class="fld"><label for="sg-entry">Planned entry date</label><input type="date" id="sg-entry" /></div>
+        <div class="fld"><label for="sg-days">Days you want to stay</label><input type="number" id="sg-days" value="14" min="1" max="90" /></div>
+      </div>
+      <div class="big" id="sg-out" aria-live="polite"></div>
+      <p class="msg">This is a planning aid, not legal advice. It does not apply if you hold a long-stay visa or residence permit, and your visa may allow fewer days. Confirm with the <a href="https://home-affairs.ec.europa.eu/policies/schengen/border-crossing/short-stay-calculator_en" target="_blank" rel="noopener">official EU short-stay calculator</a>.</p>
+    </div>
+  </section>
+
   <section id="pack">
     <div class="sh"><div><h2>Pack without panic</h2><p class="sub">Tick things off as you go. We save it on this device.</p></div><p class="count" id="packProg"></p></div>
     <div class="pack" id="packGrid"></div>
@@ -274,6 +323,11 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
       <a class="perk" href="https://www.eurail.com" target="_blank" rel="noopener"><b>Eurail youth pass</b><span>Cheaper train passes for travellers aged 27 and under.</span></a>
       <a class="perk" href="https://www.hostelworld.com" target="_blank" rel="noopener"><b>Hostelworld</b><span>Read dorm reviews and pick free cancellation.</span></a>
       <a class="perk" href="https://www.wise.com" target="_blank" rel="noopener"><b>Wise</b><span>Spend abroad at the mid-market exchange rate.</span></a>
+      <a class="perk" href="https://www.airalo.com" target="_blank" rel="noopener"><b>Airalo eSIM</b><span>Buy a data eSIM before you fly so you have internet when you land.</span></a>
+      <a class="perk" href="https://esim.holafly.com" target="_blank" rel="noopener"><b>Holafly eSIM</b><span>Data eSIM plans for many countries. Check your phone supports eSIM and is unlocked.</span></a>
+      <a class="perk" href="https://safetywing.com" target="_blank" rel="noopener"><b>SafetyWing</b><span>Travel medical insurance for longer trips abroad.</span></a>
+      <a class="perk" href="https://www.worldnomads.com" target="_blank" rel="noopener"><b>World Nomads</b><span>Travel insurance for trips, gear and adventure activities.</span></a>
+      <div class="perk"><b>Applying for a Schengen visa?</b><span>Most applications need travel medical insurance, usually at least €30,000 of cover. Check your embassy's exact rules before you buy.</span></div>
     </div>
   </section>
 
@@ -294,7 +348,7 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
     <details><summary>Do you sell tickets?</summary><p>No. We build the search and open it on other sites. You book and pay there.</p></details>
     <details><summary>Do I need a visa?</summary><p>It depends on your passport and where you're going. Check the official embassy or government site before booking, and make sure your passport is valid long enough.</p></details>
     <details><summary>How accurate is the budget?</summary><p>It adds up what you type in. City costs are rough averages, so swap in real prices from your search.</p></details>
-    <details><summary>Where is my data saved?</summary><p>Only in your browser on this device: currency, budget and checklist ticks.</p></details>
+    <details><summary>Where is my data saved?</summary><p>Your currency, budget, checklist and Schengen dates stay in your browser on this device. If you accept analytics, anonymous visit statistics go to Google Analytics.</p></details>
   </section>
 
   <div class="join">
@@ -303,6 +357,7 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px}
     <a href="https://t.me/keplerdealsglobal" target="_blank" rel="noopener">Join @keplerdealsglobal</a>
   </div>
 </main>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Analytics choice"><span>Can we count visits with Google Analytics? It helps us improve the site.</span><button id="ck-y" style="background:var(--sun);color:var(--navy)">Accept</button><button id="ck-n" style="background:#173b60;color:#fff">No thanks</button></div>
 <footer><div class="wrap">© 2026 Kepler Student Travel Deals. Kepler Search is a comparison tool and is not affiliated with the airlines or sites it links to.</div></footer>
 
 <script>
@@ -506,6 +561,60 @@ function renderPack(){
   document.querySelectorAll('#packGrid input').forEach(c => c.onchange = () => { ticked[c.dataset.k] = c.checked; store.set('k-pack', ticked); renderPack(); });
 }
 function resetPack(){ ticked = {}; store.set('k-pack', ticked); renderPack(); }
+
+/* ===== Settings you can edit ===== */
+/* Paste your Google Analytics 4 ID (looks like G-ABC123XYZ) to turn on visitor stats. Leave it empty to keep analytics off. */
+const GA_ID = '';
+/* Edit this list to change the Telegram deals section. Copy the route and price from your channel posts. */
+const DEALS = [
+  {from:'London (LON)', to:'Barcelona (BCN)', price:'£34', trip:'', flag:'🇬🇧 to 🇪🇸'},
+  {from:'New York (NYC)', to:'Dublin (DUB)', price:'$298', trip:'', flag:'🇺🇸 to 🇮🇪'},
+  {from:'San Francisco (SFO)', to:'Honolulu (HNL)', price:'$284', trip:'Round trip', flag:'🇺🇸 to 🌺'},
+  {from:'Los Angeles (LAX)', to:'Boston (BOS)', price:'$245', trip:'', flag:'🇺🇸 to 🇺🇸'}
+];
+
+/* Telegram deal cards */
+$('dealGrid').innerHTML = DEALS.map((d,i) => `<button class="dl" onclick="dealSearch(${i})"><span class="rt">${d.flag}${d.trip ? ' · ' + d.trip : ''}</span><b>${city(d.from)} to ${city(d.to)}</b><span class="pr">${d.price}</span><span class="go2">Check this fare now ↗</span></button>`).join('');
+function dealSearch(i){ const d = DEALS[i]; $('from').value = d.from; $('to').value = d.to; setMode('flights'); doSearch({preventDefault(){}}); }
+
+/* Schengen 90/180 checker */
+const DAYMS = 864e5, dnum = x => Math.floor(Date.parse(x + 'T00:00:00Z') / DAYMS);
+const dstr = n => new Date(n * DAYMS).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+let stays = store.get('k-sg', []); if (!Array.isArray(stays)) stays = [];
+function renderStays(){
+  $('stays').innerHTML = stays.length ? stays.map((x,i) => `<div class="strow"><div class="fld"><label>Entered</label><input type="date" value="${x.a}" data-i="${i}" data-k="a" /></div><div class="fld"><label>Left</label><input type="date" value="${x.b}" data-i="${i}" data-k="b" /></div><button class="xb" onclick="rmStay(${i})" aria-label="Remove this stay">✕</button></div>`).join('') : '<p class="msg" style="margin:0 0 10px">No past stays yet. Add any time you spent in the Schengen area in the last 180 days.</p>';
+  document.querySelectorAll('#stays input').forEach(inp => inp.onchange = () => { stays[inp.dataset.i][inp.dataset.k] = inp.value; store.set('k-sg', stays); schengen(); });
+}
+function addStay(){ stays.push({a:'', b:''}); store.set('k-sg', stays); renderStays(); }
+function rmStay(i){ stays.splice(i, 1); store.set('k-sg', stays); renderStays(); schengen(); }
+function schengen(){
+  const out = $('sg-out'), used = new Set(); let bad = false;
+  stays.forEach(x => { if (!x.a || !x.b) return; const a = dnum(x.a), b = dnum(x.b); if (b < a) { bad = true; return; } for (let d = a; d <= b && d - a < 800; d++) used.add(d); });
+  const e = $('sg-entry').value, want = Math.min(90, Math.max(1, parseInt($('sg-days').value) || 1));
+  if (bad) { out.innerHTML = '<small>Check your dates</small><strong>A "left" date is before its "entered" date</strong>'; return; }
+  if (!e) { out.innerHTML = '<small>Pick your planned entry date to see your result</small>'; return; }
+  const E = dnum(e), tmp = new Set(used); let max = 0, before = 0;
+  for (let k = E - 180; k <= E - 1; k++) if (used.has(k)) before++;
+  const count = d => { let c = 0; for (let k = d - 179; k <= d; k++) if (tmp.has(k)) c++; return c; };
+  while (max < 90) { tmp.add(E + max); if (count(E + max) > 90) break; max++; }
+  const ok = want <= max, gap = want - max;
+  out.innerHTML = `<small>Days already used in the 180 days before ${dstr(E)}: ${before}</small><strong>${max > 0 ? 'Up to ' + max + ' days' : '0 days left'}</strong><small>${max > 0 ? 'Last day you can be in the Schengen area: ' + dstr(E + max - 1) : 'Try a later entry date.'}</small><p class="${ok ? 'sgok' : 'sgbad'}" style="margin-top:10px;font-weight:700">${ok ? 'Your ' + want + '-day plan fits. Leave by ' + dstr(E + want - 1) + '.' : 'Your ' + want + '-day plan is ' + gap + ' day' + (gap > 1 ? 's' : '') + ' too long.'}</p>`;
+}
+$('sg-entry').value = new Date(Date.now() + 30 * DAYMS).toISOString().slice(0, 10);
+$('sg-entry').addEventListener('input', schengen); $('sg-days').addEventListener('input', schengen);
+renderStays(); schengen();
+
+/* Analytics (only after the visitor accepts) */
+function loadGA(){
+  if (!GA_ID || window.__gaOn) return; window.__gaOn = 1;
+  const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID); document.head.appendChild(sc);
+  window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', GA_ID, {anonymize_ip:true});
+}
+if (GA_ID) { const c = store.get('k-ga', null); if (c === true) loadGA(); else if (c === null) $('ck').hidden = false; }
+$('ck-y').onclick = () => { store.set('k-ga', true); $('ck').hidden = true; loadGA(); };
+$('ck-n').onclick = () => { store.set('k-ga', false); $('ck').hidden = true; };
+$('prov').addEventListener('click', e => { const a = e.target.closest('a'); if (a && window.gtag) gtag('event', 'outbound_click', {provider: a.querySelector('div').firstChild.textContent.trim()}); });
 
 /* Init */
 const sc = store.get('k-cur', 'EUR'); if (RATE[sc]) { $('cur').value = sc; lastCur = sc; }
